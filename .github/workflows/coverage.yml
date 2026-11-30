@@ -41,6 +41,8 @@ jobs:
       - name: "Setup Ruby"
         uses: ruby/setup-ruby@v1
         timeout-minutes: 10
+        env:
+          BUNDLE_FROZEN: true
         with:
           ruby-version: "3.4"
           bundler-cache: "true"
