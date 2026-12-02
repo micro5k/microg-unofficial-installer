@@ -4,7 +4,7 @@ Support
 
 ..
    SPDX-FileCopyrightText: 2016 ale5000
-   SPDX-License-Identifier: GPL-3.0-or-later WITH LicenseRef-Archive-packaging-exception
+   SPDX-License-Identifier: CC-BY-SA-4.0
    SPDX-FileType: DOCUMENTATION
 
 The most efficient way to receive support is to open an issue_ on GitHub or post

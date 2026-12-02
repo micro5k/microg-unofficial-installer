@@ -247,7 +247,7 @@ def setup(app):
 # Project information
 project = "microG unofficial installer"
 author = "ale5000"
-project_copyright = "2016-2019, 2021-{0} ale5000".format(
+project_copyright = "2016-2019, 2021-{0} ale5000 | CC BY-SA 4.0".format(
     datetime.datetime.now(_UTC).strftime("%Y"),
 )
 release = get_version()
