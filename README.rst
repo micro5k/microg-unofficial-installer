@@ -3,7 +3,7 @@ microG unofficial installer
 ###########################
 
 ..
-   SPDX-FileCopyrightText: 2016 ale5000
+   SPDX-FileCopyrightText: 2016 ale5000 <https://github.com/ale5000-git>
    SPDX-License-Identifier: GPL-3.0-or-later WITH LicenseRef-Archive-packaging-exception
    SPDX-FileType: DOCUMENTATION
 
