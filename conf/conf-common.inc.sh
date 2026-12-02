@@ -10,7 +10,7 @@ conf_is_oss_only_build_enabled()
 conf_common_should_skip_license()
 {
   case "${1:?}" in
-    'Info-ZIP' | 'LGPL-3.0-or-later' | 'Unlicense') return 0 ;; # Skipped from the generated zip
+    'Info-ZIP' | 'Unlicense') return 0 ;; # Skipped from the generated zip
     *) ;;
   esac
 

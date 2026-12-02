@@ -250,14 +250,14 @@ jobs:
             const repo = { owner: context.repo.owner, repo: context.repo.repo };
             const sha = context.payload.pull_request?.head.sha || context.sha;
             const branch = context.payload.pull_request ? context.payload.pull_request.head.ref : context.ref.replace('refs/heads/', '');
-            // Search coverage workflow (5 attempts)
+            // Search coverage workflow (10 attempts)
             let run = null;
             for(let i = 1; true; i++) {
               const { data: { workflow_runs } } = await github.rest.actions.listWorkflowRuns({
                 ...repo, workflow_id: 'coverage.yml', head_sha: sha, branch, event: context.eventName
               });
               run = workflow_runs?.[0]; // Newest matching run is natively at index 0
-              if(run || i >= 5) break;
+              if(run || i >= 10) break;
               await new Promise(r => setTimeout(r, 5000));
             }
             if(!run) {
