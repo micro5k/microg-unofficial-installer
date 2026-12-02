@@ -261,7 +261,7 @@ jobs:
               await new Promise(r => setTimeout(r, 5000));
             }
             if(!run) {
-              core.notice('Coverage workflow skipped or not triggered for this event. Proceeding without coverage data.');
+              core.warning('Coverage workflow skipped or not triggered for this event. Proceeding without coverage data.');
               core.setOutput('run_id', '');
               return;
             }
@@ -273,7 +273,7 @@ jobs:
               run = (await github.rest.actions.getWorkflowRun({ ...repo, run_id: run.id })).data;
             }
             const ok = run.conclusion === 'success';
-            if(!ok) core.notice(`Coverage workflow ended with conclusion: ${run.conclusion} (status: ${run.status}). Proceeding without coverage data.`);
+            if(!ok) core.error(`Coverage workflow ended with conclusion: ${run.conclusion} (status: ${run.status}). Proceeding without coverage data.`);
             core.setOutput('run_id', ok ? run.id : '');
       - name: "Get JSON coverage report"
         id: "download-coverage"
