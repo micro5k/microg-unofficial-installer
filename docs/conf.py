@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
 # SPDX-FileCopyrightText: 2026 ale5000
-# SPDX-License-Identifier: LGPL-3.0-or-later
+# SPDX-License-Identifier: CC0-1.0
 
 """
 Configuration file for the Sphinx documentation builder.
