@@ -7,6 +7,9 @@ Release hashes
    SPDX-License-Identifier: CC-BY-SA-4.0
    SPDX-FileType: DOCUMENTATION
 
+:tocdepth:
+   1
+
 This page lists the SHA-256 hashes of all beta and stable releases of the
 `microG unofficial installer
 <https://github.com/micro5k/microg-unofficial-installer>`_.
