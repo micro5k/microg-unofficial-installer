@@ -1,11 +1,11 @@
-#########
-Changelog
-#########
-
 ..
    SPDX-FileCopyrightText: 2016 ale5000
    SPDX-License-Identifier: CC-BY-SA-4.0
    SPDX-FileType: DOCUMENTATION
+
+#########
+Changelog
+#########
 
 All notable changes to this project will be documented in this file.
 
