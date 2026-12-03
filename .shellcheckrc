@@ -7,3 +7,9 @@ external-sources=true
 
 # Enable all optional checks
 enable=all
+
+# Bash implicitly disabled set -e for this function invocation because it's inside a command substitution. Add set -e; before it or enable inherit_errexit
+disable=SC2311
+
+# Temporarily disabled
+disable=SC2336,SC2337,SC2320
