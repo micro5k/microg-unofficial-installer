@@ -9,7 +9,7 @@ microG unofficial installer
 
 .. class:: center
 
-**English**
+**English** • `日本語 <./docs/translations/README.ja.rst>`_
 
 ----
 
