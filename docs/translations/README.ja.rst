@@ -8,14 +8,15 @@
 microG unofficial installer
 ###########################
 
-.. class:: center
+.. list-table::
+   :align: center
 
-`English <../../README.rst>`_ • **日本語**
+   *  -  `English <../../README.rst>`_
+      -  **日本語**
 
-----
-
-:Author:
-   `ale5000 <https://github.com/ale5000-git>`_
+.. image:: https://img.shields.io/badge/Author-ale5000-blue?style=flat&logo=github&cacheSeconds=21600
+   :alt: Author: ale5000
+   :target: https://github.com/ale5000-git
 
 .. image:: https://app.readthedocs.org/projects/microg-unofficial-installer/badge/?version=latest&style=flat
    :alt: ドキュメントの状態
