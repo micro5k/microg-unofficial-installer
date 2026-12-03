@@ -1,7 +1,3 @@
-##############
-Release hashes
-##############
-
 ..
    SPDX-FileCopyrightText: 2026 ale5000
    SPDX-License-Identifier: CC-BY-SA-4.0
@@ -9,6 +5,10 @@ Release hashes
 
 :tocdepth:
    1
+
+##############
+Release hashes
+##############
 
 This page lists the SHA-256 hashes of all beta and stable releases of the
 `microG unofficial installer
