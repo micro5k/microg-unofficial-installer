@@ -894,6 +894,7 @@ get_shell_exe()
 {
   local _gse_shell_exe _gse_tmp_var
 
+  # shellcheck disable=SC3028 # IGNORE: In POSIX sh, BASH is undefined.
   if _gse_shell_exe="$(readlink 2> /dev/null "/proc/${$}/exe")" && test -n "${_gse_shell_exe}"; then
     # On Linux / Android / Windows (on Windows only some shells support it)
     printf '%s\n' "${_gse_shell_exe}"
