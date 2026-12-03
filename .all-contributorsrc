@@ -15,6 +15,17 @@
   "skipCi": true,
   "contributors": [
     {
+      "login": "mar-v-in",
+      "name": "Marvin W",
+      "avatar_url": "https://avatars.githubusercontent.com/u/994036?v=4",
+      "profile": "https://github.com/mar-v-in",
+      "contributions": [
+        "infra",
+        "ideas",
+        "research"
+      ]
+    },
+    {
       "login": "Nanolx",
       "name": "Chris 'Nano' Bratusek",
       "avatar_url": "https://avatars.githubusercontent.com/u/3106131?v=4",
@@ -66,17 +77,6 @@
       "profile": "https://liberapay.com/~1769491/",
       "contributions": [
         "financial"
-      ]
-    },
-    {
-      "login": "mar-v-in",
-      "name": "Marvin W",
-      "avatar_url": "https://avatars.githubusercontent.com/u/994036?v=4",
-      "profile": "https://github.com/mar-v-in",
-      "contributions": [
-        "infra",
-        "ideas",
-        "research"
       ]
     },
     {
