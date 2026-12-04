@@ -19,7 +19,7 @@ microG unofficial installer
 
 .. image:: https://app.readthedocs.org/projects/microg-unofficial-installer/badge/?version=latest&style=flat
    :alt: Documentation status
-   :target: https://microg-unofficial-installer.readthedocs.io/en/latest/
+   :target: https://microg-unofficial-installer.readthedocs.io/
 
 .. image:: https://codecov.io/gh/micro5k/microg-unofficial-installer/branch/main/graph/badge.svg
    :alt: Code coverage on Codecov
