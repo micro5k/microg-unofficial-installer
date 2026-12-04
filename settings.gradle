@@ -3,7 +3,7 @@
 
 pluginManagement {
     apply from: 'dependencies.gradle'
-    plugins { id 'com.gradle.develocity' version "${-> develocityPluginVersion}" }
+    plugins { id 'com.gradle.develocity' version "${develocityPluginVersion}" }
 }
 
 plugins { id 'com.gradle.develocity' }
