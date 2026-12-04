@@ -163,7 +163,8 @@ software are permitted. Thanks to the **Archive Packaging Exception** applied to
 the core installer files, you can safely bundle those components inside your own
 installable archives (such as recovery-flashable ZIPs, ROMs, or compressed
 packages) without the GPLv3 copyleft terms extending to your independent,
-non-derived modules.
+non-derived modules, provided they meet the exception's interface or execution
+requirements and are assembled using an eligible packaging process.
 
 
 License
@@ -180,8 +181,9 @@ redistribution in compressed packages.
 
 **What this means for you:** You are free to bundle this software into your own
 archives (such as flashable ZIPs or tarballs) alongside proprietary or
-differently licensed modules, provided those modules are independent and not
-derived from this software.
+differently licensed modules, provided those modules are non-derived, meet the
+exception's criteria for independent modules, and the archive is created through
+an eligible packaging process.
 
 **Note for developers:** The following SPDX identifier is used in the core
 installer files to enable the archive packaging exception:
