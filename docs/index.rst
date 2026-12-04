@@ -1,11 +1,11 @@
-###########################
-microG unofficial installer
-###########################
-
 ..
    SPDX-FileCopyrightText: 2026 ale5000
    SPDX-License-Identifier: CC-BY-SA-4.0
    SPDX-FileType: DOCUMENTATION
+
+###########################
+microG unofficial installer
+###########################
 
 Welcome to the documentation for **microG unofficial installer** |release|. 📱
 

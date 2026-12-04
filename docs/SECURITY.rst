@@ -1,11 +1,11 @@
-###############
-Security policy
-###############
-
 ..
    SPDX-FileCopyrightText: 2022 ale5000
    SPDX-License-Identifier: CC-BY-SA-4.0
    SPDX-FileType: DOCUMENTATION
+
+###############
+Security policy
+###############
 
 
 Supported versions

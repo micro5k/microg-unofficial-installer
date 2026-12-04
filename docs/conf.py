@@ -275,6 +275,7 @@ exclude_patterns = [
     "translations",
     "CODE_OF_CONDUCT.md",
     "CONTRIBUTORS.md",
+    "README.rst",
     "SECURITY.md",
 ]
 master_doc = "index"

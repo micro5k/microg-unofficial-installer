@@ -1,11 +1,11 @@
-###########################
-Contributing to the project
-###########################
-
 ..
    SPDX-FileCopyrightText: 2016 ale5000
    SPDX-License-Identifier: CC-BY-SA-4.0
    SPDX-FileType: DOCUMENTATION
+
+###########################
+Contributing to the project
+###########################
 
 Love the project? We'd love your help! Whether you're fixing a bug, improving
 documentation, or suggesting a new feature, your contribution is welcome.
