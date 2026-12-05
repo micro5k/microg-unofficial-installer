@@ -1545,6 +1545,26 @@ shellhelp()
   fi
 }
 
+find_unconfig_gitattributes()
+{
+  local _miss="" _prev="" _file="" _attr="" _val=""
+
+  git ls-files -z -- "$@" | git check-attr --stdin -z --all | {
+    while IFS='' read -r -d '' _file && IFS='' read -r -d '' _attr && IFS='' read -r -d '' _val; do
+      if test "${_file}" = "${_prev}"; then
+        _miss=""
+      else
+        test -z "${_miss}" || printf '%s\n' "${_prev}"
+        _prev="${_file}"
+        _miss=""
+        test "text:auto" != "${_attr}:${_val}" || _miss=1
+      fi
+    done
+
+    test -z "${_miss}" || printf '%s\n' "${_prev}"
+  }
+}
+
 init_cmdline()
 {
   unset PROMPT_COMMAND PS1 A5K_SAVED_TITLE
