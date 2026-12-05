@@ -177,9 +177,9 @@ This project is licensed under the **GNU General Public License v3 or later**
 redistribution in compressed packages.
 
 -  **Core license**: The full text of the GPLv3 can be found in `LICENSE.rst
-   <./LICENSE.rst>`__.
+   <./LICENSE.rst>`_.
 -  **Exception terms**: The specific permissions for creating archives are
-   detailed in `LICENSE-EXCEPTION.rst <./LICENSE-EXCEPTION.rst>`__.
+   detailed in `LICENSE-EXCEPTION.rst <./LICENSE-EXCEPTION.rst>`_.
 
 **What this means for you:** You are free to bundle this software into your own
 archives (such as flashable ZIPs or tarballs) alongside proprietary or

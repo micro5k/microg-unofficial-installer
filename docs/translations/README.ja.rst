@@ -190,10 +190,10 @@ v3 or later**（GPLv3+）の下でライセンスされ、
 **Archive Packaging Exception** が付いています。
 
 -  **コアライセンス**: GPLv3 の全文は `LICENSE.rst
-   <../../LICENSE.rst>`__ にあります。
+   <../../LICENSE.rst>`_ にあります。
 -  **例外条項**: アーカイブ作成に関する具体的な
    許可は `LICENSE-EXCEPTION.rst
-   <../../LICENSE-EXCEPTION.rst>`__ に詳しく
+   <../../LICENSE-EXCEPTION.rst>`_ に詳しく
    書かれています。
 
 **あなたにとっての意味:** このソフトウェアを
