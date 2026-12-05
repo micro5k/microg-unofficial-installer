@@ -145,7 +145,7 @@ I maintain this project on my own in my spare time — the finite, precious kind
 that competes with sleep, meals eaten while staring at a terminal, and the
 occasional social obligation.
 
-If it's saved you time, or frustration, please consider supporting its
+If it's saved you time or frustration, please consider supporting its
 development!
 
 |  Wondering how?
