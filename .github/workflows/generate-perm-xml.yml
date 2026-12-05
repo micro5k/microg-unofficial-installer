@@ -62,8 +62,8 @@ jobs:
             "${GITHUB_WORKSPACE:?}/scripts-repo/tools/dl-perm-list.sh" || exit "${?}"
           fi
           set -- './zip-content' || exit "${?}"
-          test ! -d "${GITHUB_WORKSPACE:?}/cache/build" || set -- "${@}" "${GITHUB_WORKSPACE:?}/cache/build" || exit "${?}"
-          find "${@}" -name '*.apk' | LC_ALL=C sort | "${GITHUB_WORKSPACE:?}/scripts-repo/tools/generate-perm-xml.sh" --use-placeholders - || exit "${?}"
+          test ! -d "${GITHUB_WORKSPACE:?}/cache/build" || set -- "$@" "${GITHUB_WORKSPACE:?}/cache/build" || exit "${?}"
+          find "$@" -type f -name '*.apk' | LC_ALL=C sort | "${GITHUB_WORKSPACE:?}/scripts-repo/tools/generate-perm-xml.sh" --use-placeholders - || exit "${?}"
       - name: "Store artifacts"
         uses: actions/upload-artifact@v7
         timeout-minutes: 10
