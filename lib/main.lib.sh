@@ -1551,7 +1551,7 @@ git_no_attrs()
   local _miss="" _prev="" _file="" _attr="" _val=""
 
   git ls-files -z -- "$@" | git check-attr --stdin -z --all | {
-    # shellcheck disable=SC2016 # Support for "read -d" was added in POSIX.1-2024
+    # shellcheck disable=SC3045 # Support for "read -d" was added in POSIX.1-2024
     while IFS='' read -r -d '' _file && IFS='' read -r -d '' _attr && IFS='' read -r -d '' _val; do
       if test "${_file}" = "${_prev}"; then
         _miss=""
