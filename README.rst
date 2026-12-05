@@ -159,19 +159,21 @@ Commercial use notice
 =====================
 
 Commercial use, commercial redistribution, and corporate deployment of this
-software are permitted. Thanks to the **Archive Packaging Exception** applied to
-the core installer files, you can safely bundle those components inside your own
-installable archives (such as recovery-flashable ZIPs, ROMs, or compressed
-packages) without the GPLv3 copyleft terms extending to your independent,
-non-derived modules, provided they meet the exception's interface or execution
-requirements and are assembled using an eligible packaging process.
+software are completely permitted — yes, even if you wear a suit to work. 💼
+
+Thanks to the **Archive Packaging Exception** applied to the core installer
+files, you can safely bundle those components inside your own installable
+archives (such as recovery-flashable ZIPs, ROMs, or compressed packages) without
+the GPLv3 copyleft terms extending to your independent, non-derived modules. See
+the **License** section below for the exact conditions.
 
 
 License
 =======
 
+Every good project needs a little legal fine print to keep the lawyers happy.
 This project is licensed under the **GNU General Public License v3 or later**
-(GPLv3+), with the **Archive Packaging Exception** to facilitate safe
+(GPLv3+), paired with the **Archive Packaging Exception** to facilitate safe
 redistribution in compressed packages.
 
 -  **Core license**: The full text of the GPLv3 can be found in `LICENSE.rst
