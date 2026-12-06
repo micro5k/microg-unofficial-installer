@@ -174,6 +174,9 @@ the **License** section below for the exact conditions.
 License
 =======
 
+..
+   REUSE-IgnoreStart
+
 Every good project needs a little legal fine print to keep the lawyers happy.
 This project is licensed under the **GNU General Public License v3 or later**
 (GPLv3+), paired with the **Archive Packaging Exception** to facilitate safe
@@ -199,6 +202,9 @@ installer files to enable the archive packaging exception:
 
 Other components within this repository remain subject to their respective
 upstream licenses.
+
+..
+   REUSE-IgnoreEnd
 
 
 Copyright

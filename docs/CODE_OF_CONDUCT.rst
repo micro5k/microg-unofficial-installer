@@ -1,12 +1,12 @@
+..
+   SPDX-FileCopyrightText: 2014 Coraline Ada Ehmke <coraline@ethicalsource.dev>
+   SPDX-FileCopyrightText: 2026 ale5000 <https://github.com/ale5000-git>
+   SPDX-License-Identifier: CC-BY-4.0
+   SPDX-FileType: DOCUMENTATION
+
 ####################################
 Contributor covenant code of conduct
 ####################################
-
-..
-   SPDX-FileCopyrightText: 2014 Coraline Ada Ehmke <coraline@ethicalsource.dev>
-   SPDX-FileCopyrightText: 2026 ale5000
-   SPDX-License-Identifier: CC-BY-4.0
-   SPDX-FileType: DOCUMENTATION
 
 .. note::
 

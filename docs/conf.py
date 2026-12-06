@@ -1,6 +1,6 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-# SPDX-FileCopyrightText: 2026 ale5000
+# SPDX-FileCopyrightText: 2026 ale5000 <https://github.com/ale5000-git>
 # SPDX-License-Identifier: CC0-1.0
 
 """

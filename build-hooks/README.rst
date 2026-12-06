@@ -1,11 +1,11 @@
+..
+   SPDX-FileCopyrightText: 2026 ale5000 <https://github.com/ale5000-git>
+   SPDX-License-Identifier: CC-BY-SA-4.0
+   SPDX-FileType: DOCUMENTATION
+
 #####################
 Hook system for build
 #####################
-
-..
-   SPDX-FileCopyrightText: 2026 ale5000
-   SPDX-License-Identifier: CC-BY-SA-4.0
-   SPDX-FileType: DOCUMENTATION
 
 This directory contains optional hooks to customize the build process. Each hook
 must be a shell script named following the pattern: ``<hook_name>.hook.sh``.
