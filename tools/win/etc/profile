@@ -1,9 +1,9 @@
 #!/usr/bin/env sh
-# SPDX-FileCopyrightText: 2024 ale5000
-# SPDX-License-Identifier: GPL-3.0-or-later WITH LicenseRef-Archive-packaging-exception
+# SPDX-FileCopyrightText: NONE
+# SPDX-License-Identifier: CC0-1.0
 
 # shellcheck enable=all
-# shellcheck disable=SC3043 # Ignore: In POSIX sh, 'local' is undefined
+# shellcheck disable=SC3043 # IGNORE: In POSIX sh, 'local' is undefined
 
 __git_ps1()
 {
@@ -20,7 +20,7 @@ __git_ps1()
 }
 
 if test -n "${PS1-}"; then
-  # shellcheck disable=SC3045 # Ignore: In POSIX sh, export -n is undefined
+  # shellcheck disable=SC3045 # IGNORE: In POSIX sh, export -n is undefined
   export -n PS1 || :
   export PS1
 fi
