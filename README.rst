@@ -82,8 +82,10 @@ build. The badges below show the current version and download statistics.
    :alt: GitHub: downloads of the latest OSS nightly
    :target: ./docs/INSTRUCTIONS.rst
 
-`Read the installation instructions before you flash <./docs/INSTRUCTIONS.rst>`_
-*(ten minutes of reading beats one hour of re-flashing)*
+Read the `installation instructions <./docs/INSTRUCTIONS.rst>`_ before you
+flash.
+
+*Ten minutes of reading beats one hour of re-flashing.*
 
 
 Code analysis
@@ -130,8 +132,8 @@ improvement, or creative complaint has made this better.
 
 Please check the `contributors list <./docs/CONTRIBUTORS.md>`_ for more details.
 
-*(Even fixing a typo counts. Probably. We'll review it very carefully either
-way.)*
+*Even fixing a typo counts. Probably. We'll review it very carefully either
+way.*
 
 
 Donations
@@ -148,11 +150,12 @@ occasional social obligation.
 If it's saved you time or frustration, please consider supporting its
 development!
 
-|  Wondering how?
-|  Check out all the ways to `fuel this project <./docs/DONATE.rst>`_ —
-   coffee, kind words, or cold hard crypto, it's all welcome.
-|  *(No pressure. But the coffee does make the bugs fix themselves slightly
-   faster.)*
+Wondering how?
+
+Check out all the ways to `fuel this project <./docs/DONATE.rst>`_ — coffee,
+kind words, or cold hard crypto, it's all welcome.
+
+*No pressure. But the coffee does make the bugs fix themselves slightly faster.*
 
 
 Commercial use notice
