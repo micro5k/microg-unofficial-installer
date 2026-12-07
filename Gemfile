@@ -6,5 +6,7 @@ source 'https://rubygems.org'
 
 ruby ">=3.2"
 
-gem 'bashcov', '>=4.0'
-gem 'simplecov-cobertura'
+group :test do
+  gem 'bashcov', '>=4.0'
+  gem 'simplecov-cobertura'
+end
