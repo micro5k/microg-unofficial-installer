@@ -3,6 +3,7 @@ version = 1
 [[annotations]]
 path = [
   ".public-keys/*.gpg",
+  "docs/requirements.txt",
   "fastlane/metadata/android/en-US/*.txt",
   "gradle/wrapper/gradle-wrapper.properties",
   "gradle/verification-metadata.xml",

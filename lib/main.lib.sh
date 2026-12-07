@@ -1567,6 +1567,19 @@ git_no_attrs()
   }
 }
 
+update_lockfiles()
+{
+  printf '%s\n' 'Updating lockfile for Python dependencies in documentation...'
+  pip-compile -q -U --extra docs --strip-extras --no-header -o docs/requirements.txt -- docs/pyproject.toml || ui_warning "Failed to update lockfile for Python dependencies in documentation (exit code: $?)"
+
+  printf '%s\n' 'Updating lockfile for Ruby dependencies...'
+  bundle update --ruby --bundler || ui_warning "Failed to update Ruby version and Bundler in the lockfile (exit code: $?)"
+  bundle lock --update --add-checksums || ui_warning "Failed to update lockfile for Ruby dependencies (exit code: $?)"
+  printf '%s\n' 'Done.'
+
+  return 0
+}
+
 regenerate_all_permission_xmls()
 {
   set -- "${MAIN_DIR:?}/zip-content" || return 1

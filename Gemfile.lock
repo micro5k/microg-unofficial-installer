@@ -29,7 +29,7 @@ CHECKSUMS
   simplecov-cobertura (4.0.0) sha256=e4fb3159b1ecea545b44f5452a8611305323e78ad23eae8aed35924d072e01ea
 
 RUBY VERSION
-  ruby 3.4.5p51
+  ruby 3.4.5
 
 BUNDLED WITH
   4.1.1
