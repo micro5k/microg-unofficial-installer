@@ -2,9 +2,10 @@
 # SPDX-FileCopyrightText: NONE
 # SPDX-License-Identifier: CC0-1.0
 
-# Read the Docs configuration file
-# See https://docs.readthedocs.io/en/stable/config-file/v2.html for details
+# Read the Docs configuration file for Sphinx projects
+# See https://docs.readthedocs.com/platform/stable/config-file/v2.html for details
 
+# Required
 version: 2
 
 # Set the OS, Python version and other tools you might need
@@ -12,17 +13,21 @@ build:
   os: "ubuntu-lts-latest"
   tools:
     python: "3"
-  jobs:
-    post_install:
-      # Install Sphinx and other extensions
-      - pip install Sphinx==9.2.0 sphinx-rtd-theme myst-parser
 
 # Build documentation in the "docs/" directory with Sphinx
 sphinx:
   configuration: "docs/conf.py"
+  # Fail on all warnings to avoid broken references
   fail_on_warning: true
 
 # Optionally build your docs in additional formats such as PDF and ePub
 formats:
   - pdf
   - htmlzip
+
+# Optional but recommended, declare the Python requirements required
+# to build your documentation
+# See https://docs.readthedocs.com/platform/stable/guides/reproducible-builds.html
+python:
+  install:
+    - requirements: docs/requirements.txt

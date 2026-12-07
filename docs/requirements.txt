@@ -1,0 +1,71 @@
+alabaster==1.0.0
+    # via sphinx
+babel==2.19.0
+    # via sphinx
+certifi==2026.11.20
+    # via requests
+charset-normalizer==3.5.3
+    # via requests
+colorama==0.4.6
+    # via sphinx
+docutils==0.22.4
+    # via
+    #   myst-parser
+    #   sphinx
+    #   sphinx-rtd-theme
+idna==3.21
+    # via requests
+imagesize==2.0.1
+    # via sphinx
+jinja2==3.1.6
+    # via
+    #   myst-parser
+    #   sphinx
+markdown-it-py==4.3.0
+    # via
+    #   mdit-py-plugins
+    #   myst-parser
+markupsafe==3.0.4
+    # via jinja2
+mdit-py-plugins==0.7.0
+    # via myst-parser
+mdurl==0.1.2
+    # via markdown-it-py
+myst-parser==5.2.0
+    # via microg-unofficial-installer-docs (docs/pyproject.toml)
+packaging==26.4
+    # via sphinx
+pygments==2.21.0
+    # via sphinx
+pyyaml==6.0.4
+    # via myst-parser
+requests==2.34.2
+    # via sphinx
+roman-numerals==4.1.0
+    # via sphinx
+snowballstemmer==3.2.1
+    # via sphinx
+sphinx==9.2.0
+    # via
+    #   microg-unofficial-installer-docs (docs/pyproject.toml)
+    #   myst-parser
+    #   sphinx-rtd-theme
+    #   sphinxcontrib-jquery
+sphinx-rtd-theme==3.1.0
+    # via microg-unofficial-installer-docs (docs/pyproject.toml)
+sphinxcontrib-applehelp==2.0.0
+    # via sphinx
+sphinxcontrib-devhelp==2.0.0
+    # via sphinx
+sphinxcontrib-htmlhelp==2.1.0
+    # via sphinx
+sphinxcontrib-jquery==4.1
+    # via sphinx-rtd-theme
+sphinxcontrib-jsmath==2.0.0
+    # via sphinx
+sphinxcontrib-qthelp==2.0.0
+    # via sphinx
+sphinxcontrib-serializinghtml==2.0.0
+    # via sphinx
+urllib3==2.8.0
+    # via requests
