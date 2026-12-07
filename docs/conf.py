@@ -272,6 +272,7 @@ rst_epilog = "\n.. |release| replace:: v{0}\n".format(release)
 
 # Options for source files
 exclude_patterns = [
+    "_build",
     "translations",
     "CODE_OF_CONDUCT.md",
     "CONTRIBUTORS.md",

@@ -292,7 +292,7 @@ cp -rf "${MAIN_DIR:?}"/LICENSES "${TEMP_DIR:?}"/zip-content/ || ui_error 'Failed
 cp -f "${MAIN_DIR:?}"/LICENSE*.rst "${TEMP_DIR:?}"/zip-content/ || ui_error 'Failed to copy the license'
 
 # Do not ship licenses that apply only to the repository and not the generated zip
-for _license in 'AGPL-3.0-or-later' 'Apache-2.0' 'CC-BY-4.0' 'CC-BY-SA-4.0' 'CC0-1.0' 'GPL-2.0-only' 'Info-ZIP' 'Unlicense'; do
+for _license in 'AGPL-3.0-or-later' 'Apache-2.0' 'BSD-2-Clause' 'CC-BY-4.0' 'CC-BY-SA-4.0' 'CC0-1.0' 'GPL-2.0-only' 'Info-ZIP' 'Unlicense'; do
   if conf_common_should_skip_license "${_license}"; then
     rm -f "${TEMP_DIR:?}/zip-content/LICENSES/${_license}.txt" || ui_error 'Failed to delete unused licenses in the temp dir'
   fi

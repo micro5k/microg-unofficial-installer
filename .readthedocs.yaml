@@ -30,4 +30,4 @@ formats:
 # See https://docs.readthedocs.com/platform/stable/guides/reproducible-builds.html
 python:
   install:
-    - requirements: docs/requirements.txt
+    - requirements: "docs/requirements.txt"
