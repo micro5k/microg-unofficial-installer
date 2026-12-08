@@ -40,11 +40,11 @@ project is built on the principle that open-source software can be powerful,
 accessible, and — as this very documentation hopes to prove — occasionally
 funny.
 
-**License:** 📜 Free as in freedom — and free for commercial bundling too. The
-core installer files are licensed under **GPLv3+** (with an Archive Packaging
-Exception), most documentation is under **CC BY-SA 4.0**, and bundled components
-keep their original licenses; full legal details live in our `repository
-<https://github.com/micro5k/microg-unofficial-installer>`_.
+**License:** 📜 Free as in freedom — and free for commercial bundling too.
+The core installer files are licensed under **GPLv3+** (with an Archive
+Packaging Exception), most documentation is under **CC BY-SA 4.0**, and bundled
+components keep their original licenses; full legal details live in our
+`repository <https://github.com/micro5k/microg-unofficial-installer>`_.
 
 .. toctree::
    :maxdepth: 2
