@@ -9,10 +9,9 @@ microG unofficial installer
 
 Welcome to the documentation for **microG unofficial installer** |release|. 📱
 
-`microG unofficial installer
-<https://github.com/micro5k/microg-unofficial-installer>`_ is a flashable zip
-created by *ale5000* that installs **microG** (by *Marvin Wißfeld*) on a wide
-range of Android devices.
+`microG unofficial installer <repository_>`__ is a flashable zip created by
+*ale5000* that installs **microG** (by *Marvin Wißfeld*) on a wide range of
+Android devices.
 
 |  No advanced Android skills required — the installer handles the complexity
    for you — just a compatible recovery and about ten minutes of your time.
@@ -45,7 +44,7 @@ funny.
 core installer files are licensed under **GPLv3+** (with an Archive Packaging
 Exception), most documentation is under **CC BY-SA 4.0**, and bundled components
 keep their original licenses; full legal details live in our `repository
-<microG unofficial installer_>`_.
+<https://github.com/micro5k/microg-unofficial-installer>`_.
 
 .. toctree::
    :maxdepth: 2
