@@ -1569,14 +1569,24 @@ git_no_attrs()
 
 update_lockfiles()
 {
-  printf '%s\n' 'Updating lockfile for Python dependencies in documentation...'
-  pip-compile -q -U --extra docs --strip-extras --no-header -o docs/requirements.txt -- docs/pyproject.toml || ui_warning "Failed to update lockfile for Python dependencies in documentation (exit code: $?)"
+  if command 1> /dev/null 2>&1 -v 'pip-compile'; then
+    printf '%s\n' 'Updating lockfile for Python dependencies in documentation...'
+    pip-compile -q -U --extra docs --strip-extras --no-header -o docs/requirements.txt -- docs/pyproject.toml || ui_warning "Failed to update lockfile for Python dependencies in documentation (exit code: $?)"
+  else
+    ui_warning 'pip-compile is missing'
+  fi
+  printf '\n'
 
-  printf '%s\n' 'Updating lockfile for Ruby dependencies...'
-  bundle update --ruby --bundler || ui_warning "Failed to update Ruby version and Bundler in the lockfile (exit code: $?)"
-  bundle lock --update --add-checksums || ui_warning "Failed to update lockfile for Ruby dependencies (exit code: $?)"
+  if command 1> /dev/null 2>&1 -v 'bundle'; then
+    printf '%s\n' 'Updating lockfile for Ruby dependencies...'
+    bundle update --ruby --bundler || ui_warning "Failed to update Ruby and Bundler versions in the lockfile (exit code: $?)"
+    bundle lock --update --add-checksums || ui_warning "Failed to update lockfile for Ruby dependencies (exit code: $?)"
+  else
+    ui_warning 'bundle is missing'
+  fi
+  printf '\n'
+
   printf '%s\n' 'Done.'
-
   return 0
 }
 
