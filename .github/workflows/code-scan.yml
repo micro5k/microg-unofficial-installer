@@ -200,7 +200,7 @@ jobs:
             )
           )' -- './results.sarif' 1> './results-combined.sarif'
       - name: "Validate the SARIF file"
-        uses: microsoft/sarif-actions@v0.2
+        uses: microsoft/sarif-actions@v0.3
         timeout-minutes: 5
         with:
           command: "validate ./results-combined.sarif"
