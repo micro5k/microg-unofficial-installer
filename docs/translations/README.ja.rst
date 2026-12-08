@@ -59,7 +59,7 @@ Android の深い知識は必要ありません。面倒な部分は
 （ただし短期的ではありません）。
 
 コード内には *Magisk* への言及がいろいろありますが、
-対応はまだ **できていません**\。
+対応はまだ **できていません**\ 。
 
 
 .. _readme-download:
@@ -188,7 +188,7 @@ lint は 1 つでは決して十分ではないからです。
    REUSE-IgnoreStart
 
 このプロジェクトは **GNU General Public License
-v3 or later**（GPLv3+）の下でライセンスされ、
+v3 or later**\ （GPLv3+）の下でライセンスされ、
 圧縮パッケージでの安全な再配布を助ける
 **Archive Packaging Exception** が付いています。
 
@@ -210,10 +210,11 @@ tarball など）に、同梱するモジュールが独立していて
 アーカイブパッケージング例外を有効にするため、
 次の SPDX 識別子が使われています。
 
-.. code:: http
+.. code:: yaml
 
    SPDX-License-Identifier: GPL-3.0-or-later WITH LicenseRef-Archive-packaging-exception
 
+Most documentation is licensed under **CC BY-SA 4.0**, while
 このリポジトリ内の他のコンポーネントは、それぞれの
 アップストリームライセンスに従います。
 

@@ -196,12 +196,12 @@ an eligible packaging process.
 **Note for developers:** The following SPDX identifier is used in the core
 installer files to enable the archive packaging exception:
 
-.. code:: http
+.. code:: yaml
 
    SPDX-License-Identifier: GPL-3.0-or-later WITH LicenseRef-Archive-packaging-exception
 
-Other components within this repository remain subject to their respective
-upstream licenses.
+Most documentation is licensed under **CC BY-SA 4.0**, while other components
+within this repository remain subject to their respective upstream licenses.
 
 ..
    REUSE-IgnoreEnd
