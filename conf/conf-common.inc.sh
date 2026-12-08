@@ -10,7 +10,7 @@ conf_is_oss_only_build_enabled()
 conf_common_should_skip_license()
 {
   case "${1:?}" in
-    'Info-ZIP' | 'Unlicense') return 0 ;; # Skipped from the generated zip
+    'BSD-2-Clause' | 'Info-ZIP' | 'Unlicense') return 0 ;; # Skipped from the generated zip
     *) ;;
   esac
 
