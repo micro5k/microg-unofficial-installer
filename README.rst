@@ -29,7 +29,6 @@ microG unofficial installer
    :alt: REUSE compliance status
    :target: https://api.reuse.software/info/github.com/micro5k/microg-unofficial-installer
 
-
 Description
 ===========
 
@@ -56,7 +55,6 @@ installation as a *Magisk* module.
 
 Although you may find various references to *Magisk* in the code, support is
 **NOT** yet ready.
-
 
 .. _readme-download:
 
@@ -86,7 +84,6 @@ Read the `installation instructions <./docs/INSTRUCTIONS.rst>`_ before you
 flash.
 
 *Ten minutes of reading beats one hour of re-flashing.*
-
 
 Code analysis
 =============
@@ -120,7 +117,6 @@ never enough.
    :alt: CodeFactor: code quality
    :target: https://www.codefactor.io/repository/github/micro5k/microg-unofficial-installer
 
-
 Contributing
 ============
 
@@ -134,7 +130,6 @@ Please check the `contributors list <./docs/CONTRIBUTORS.md>`_ for more details.
 
 *Even fixing a typo counts. Probably. We'll review it very carefully either
 way.*
-
 
 Donations
 =========
@@ -157,7 +152,6 @@ kind words, or cold hard crypto, it's all welcome.
 
 *No pressure. But the coffee does make the bugs fix themselves slightly faster.*
 
-
 Commercial use notice
 =====================
 
@@ -170,12 +164,10 @@ archives (such as recovery-flashable ZIPs, ROMs, or compressed packages) without
 the GPLv3 copyleft terms extending to your independent, non-derived modules. See
 the **License** section below for the exact conditions.
 
-
 License
 =======
 
-..
-   REUSE-IgnoreStart
+.. REUSE-IgnoreStart
 
 Every good project needs a little legal fine print to keep the lawyers happy.
 This project is licensed under the **GNU General Public License v3 or later**
@@ -203,17 +195,13 @@ installer files to enable the archive packaging exception:
 Most documentation is licensed under **CC BY-SA 4.0**, while other components
 within this repository remain subject to their respective upstream licenses.
 
-..
-   REUSE-IgnoreEnd
-
+.. REUSE-IgnoreEnd
 
 Copyright
 =========
 
-..
-   REUSE-IgnoreStart
+.. REUSE-IgnoreStart
 
 © 2016-2019, 2021-2026 ale5000
 
-..
-   REUSE-IgnoreEnd
+.. REUSE-IgnoreEnd

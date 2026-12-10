@@ -34,9 +34,11 @@
 
     "customLocalFormatters.formatters": [
         {
-            "command": "rstfmt --width 80 -",
+            "env": {
+                "PYTHONUTF8": "1"
+            },
             "languages": ["restructuredtext"],
-            "editor.formatOnSave": false
+            "command": "docstrfmt -p ./docs/pyproject.toml -- -"
         }
     ],
     "[restructuredtext]": {
@@ -44,7 +46,8 @@
         "editor.insertSpaces": true,
         "editor.tabSize": 3,
         "editor.wordWrap": "on",
-        "editor.defaultFormatter": "jkillian.custom-local-formatters"
+        "editor.defaultFormatter": "jkillian.custom-local-formatters",
+        "editor.formatOnSave": false
     },
 
     "ruff.configuration": {

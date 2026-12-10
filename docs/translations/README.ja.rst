@@ -30,7 +30,6 @@ microG unofficial installer
    :alt: REUSE 準拠の状態
    :target: https://api.reuse.software/info/github.com/micro5k/microg-unofficial-installer
 
-
 概要
 ====
 
@@ -61,7 +60,6 @@ Android の深い知識は必要ありません。面倒な部分は
 コード内には *Magisk* への言及がいろいろありますが、
 対応はまだ **できていません**\ 。
 
-
 .. _readme-download:
 
 ダウンロードとインストール
@@ -90,7 +88,6 @@ Android の深い知識は必要ありません。面倒な部分は
 `フラッシュする前にインストール手順を読んでください
 <../INSTRUCTIONS.rst>`_
 *（10 分読む方が、1 時間かけてフラッシュし直すよりましです）*
-
 
 コード解析
 ==========
@@ -126,7 +123,6 @@ lint は 1 つでは決して十分ではないからです。
    :alt: CodeFactor: コード品質
    :target: https://www.codefactor.io/repository/github/micro5k/microg-unofficial-installer
 
-
 コントリビューション
 ====================
 
@@ -143,7 +139,6 @@ lint は 1 つでは決して十分ではないからです。
 
 *（タイプミスの修正でもカウントされます。たぶん。
 どちらにしても、とても注意深くレビューします。）*
-
 
 寄付
 ====
@@ -167,7 +162,6 @@ lint は 1 つでは決して十分ではないからです。
 |  *（プレッシャーはありません。でもコーヒーは
    バグが少し速く直る助けにはなります。）*
 
-
 商用利用について
 ================
 
@@ -180,12 +174,10 @@ lint は 1 つでは決して十分ではないからです。
 その際、GPLv3 のコピーレフト条項が、独立した
 派生ではないモジュールにまで及ぶことはありません。
 
-
 ライセンス
 ==========
 
-..
-   REUSE-IgnoreStart
+.. REUSE-IgnoreStart
 
 このプロジェクトは **GNU General Public License
 v3 or later**\ （GPLv3+）の下でライセンスされ、
@@ -218,17 +210,13 @@ Most documentation is licensed under **CC BY-SA 4.0**, while
 このリポジトリ内の他のコンポーネントは、それぞれの
 アップストリームライセンスに従います。
 
-..
-   REUSE-IgnoreEnd
-
+.. REUSE-IgnoreEnd
 
 著作権
 ======
 
-..
-   REUSE-IgnoreStart
+.. REUSE-IgnoreStart
 
 © 2016-2019, 2021-2026 ale5000
 
-..
-   REUSE-IgnoreEnd
+.. REUSE-IgnoreEnd

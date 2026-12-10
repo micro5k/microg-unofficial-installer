@@ -3,12 +3,18 @@
 
 [project]
 name = "microg-unofficial-installer-docs"
-dynamic = ["version"]
 requires-python = ">=2.7"
+dynamic = [ "version" ]
 
 [project.optional-dependencies]
 docs = [
-  "Sphinx>=1.8",
+  "sphinx>=1.8",
   "sphinx-rtd-theme",
-  "myst-parser",
+  "myst-parser"
 ]
+
+[tool.docstrfmt]
+center-section-titles = false
+indent-width = 3
+line-length = 80
+section-adornments = '''*|=-^"'~+.`_:'''
