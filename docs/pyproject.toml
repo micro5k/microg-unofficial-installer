@@ -3,8 +3,8 @@
 
 [project]
 name = "microg-unofficial-installer-docs"
-requires-python = ">=2.7"
 dynamic = [ "version" ]
+requires-python = ">=2.7"
 
 [project.optional-dependencies]
 docs = [
@@ -18,3 +18,24 @@ center-section-titles = false
 indent-width = 3
 line-length = 80
 section-adornments = '''*|=-^"'~+.`_:'''
+
+[tool.ruff]
+line-length = 80
+
+[tool.ruff.lint]
+select = [ "ALL" ]
+ignore = [
+  "ANN001",
+  "ANN201",
+  "ANN202",
+  "D102", # Missing docstring in public method
+  "D103", # Missing docstring in public function
+  "PTH",
+  "SIM105",
+  "UP009",
+  "UP030",
+  "UP032",
+  "TD002",
+  "TD003",
+  "D212"
+]
