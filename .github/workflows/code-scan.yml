@@ -104,7 +104,10 @@ jobs:
       - name: "Wait before retry (if needed)"
         if: "${{ steps.submit-deps-1.outcome == 'failure' }}"
         shell: bash
-        run: "sleep 30"
+        run: |
+          # Waiting...
+          rm -r -f -- ./dependency-graph-reports
+          sleep 90
       - name: "Retry: Generate and submit dependency graph (if needed)"
         id: "submit-deps-2"
         if: "${{ steps.submit-deps-1.outcome == 'failure' }}"
