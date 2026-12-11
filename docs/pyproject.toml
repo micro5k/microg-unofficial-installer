@@ -19,11 +19,6 @@ indent-width = 3
 line-length = 80
 section-adornments = '''*|=-^"'~+.`_:'''
 
-[tool.prospector.pydocstyle]
-disable = [
-  "D212"
-]
-
 [tool.pydocstyle]
 add-ignore = [
   "D102", # Missing docstring in public method
