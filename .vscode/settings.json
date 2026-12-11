@@ -38,7 +38,7 @@
                 "PYTHONUTF8": "1"
             },
             "languages": ["restructuredtext"],
-            "command": "docstrfmt -p ./docs/pyproject.toml -- -"
+            "command": "set \"PYTHONUTF8=1\" && docstrfmt -p ./docs/pyproject.toml -- -"
         }
     ],
     "[restructuredtext]": {
