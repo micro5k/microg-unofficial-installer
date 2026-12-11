@@ -34,11 +34,11 @@
 
     "customLocalFormatters.formatters": [
         {
-            "env": {
-                "PYTHONUTF8": "1"
-            },
             "languages": ["restructuredtext"],
-            "command": "set \"PYTHONUTF8=1\" && docstrfmt -p ./docs/pyproject.toml -- -"
+            "command": {
+                "win32": "set \"PYTHONUTF8=1\" && docstrfmt -p ./docs/pyproject.toml -- -",
+                "*": "PYTHONUTF8=1 docstrfmt -p ./docs/pyproject.toml -- -"
+            }
         }
     ],
     "[restructuredtext]": {
