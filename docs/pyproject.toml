@@ -19,6 +19,18 @@ indent-width = 3
 line-length = 80
 section-adornments = '''*|=-^"'~+.`_:'''
 
+[tool.prospector.pydocstyle]
+disable = [
+  "D212"
+]
+
+[tool.pydocstyle]
+add-ignore = [
+  "D102", # Missing docstring in public method
+  "D103", # Missing docstring in public function
+  "D212"  # Multi-line docstring summary should start at the first line
+]
+
 [tool.ruff]
 line-length = 80
 
@@ -30,12 +42,12 @@ ignore = [
   "ANN202",
   "D102", # Missing docstring in public method
   "D103", # Missing docstring in public function
+  "D212",
   "PTH",
   "SIM105",
-  "UP009",
-  "UP030",
-  "UP032",
   "TD002",
   "TD003",
-  "D212"
+  "UP009",
+  "UP030",
+  "UP032"
 ]
