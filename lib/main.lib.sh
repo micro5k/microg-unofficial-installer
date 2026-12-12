@@ -1571,7 +1571,7 @@ update_lockfiles()
 {
   if command 1> /dev/null 2>&1 -v 'pip-compile'; then
     printf '%s\n' 'Updating lockfile for Python dependencies in documentation...'
-    pip-compile -q -U --extra docs --strip-extras --no-header -o docs/requirements.txt -- docs/pyproject.toml || ui_warning "Failed to update lockfile for Python dependencies in documentation (exit code: $?)"
+    pip-compile -U -q --no-header --strip-extras --extra docs --annotation-style line -o ./docs/requirements.txt -- ./docs/pyproject.toml || ui_warning "Failed to update lockfile for Python dependencies in documentation (exit code: $?)"
   else
     ui_warning 'pip-compile is missing'
   fi
