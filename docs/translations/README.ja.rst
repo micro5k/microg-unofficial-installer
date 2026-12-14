@@ -107,9 +107,9 @@ lint は 1 つでは決して十分ではないからです。
    :alt: コード lint: CI の状態
    :target: https://github.com/micro5k/microg-unofficial-installer/actions/workflows/code-lint.yml
 
-.. image:: https://github.com/micro5k/microg-unofficial-installer/actions/workflows/auto-nightly.yml/badge.svg
+.. image:: https://github.com/micro5k/microg-unofficial-installer/actions/workflows/auto-nightly-run.yml/badge.svg
    :alt: Nightly ビルド: CI の状態
-   :target: https://github.com/micro5k/microg-unofficial-installer/actions/workflows/auto-nightly.yml
+   :target: https://github.com/micro5k/microg-unofficial-installer/actions/workflows/auto-nightly-run.yml
 
 .. image:: https://sonarcloud.io/api/project_badges/measure?project=micro5k_microg-unofficial-installer&metric=reliability_rating
    :alt: SonarQube: 信頼性評価
