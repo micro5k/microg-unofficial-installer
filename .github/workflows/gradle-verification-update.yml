@@ -1,0 +1,92 @@
+---
+# SPDX-FileCopyrightText: NONE
+# SPDX-License-Identifier: CC0-1.0
+
+name: "Gradle verification"
+permissions: {}
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths:
+      - "dependencies.gradle"
+
+jobs:
+  update-metadata:
+    name: "Update metadata"
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    if: "${{ github.actor == 'dependabot[bot]' && github.event.pull_request.user.login == 'dependabot[bot]' && github.event.pull_request.head.repo.full_name == github.repository }}"
+    concurrency:
+      group: "${{ github.repository_id }}-${{ github.workflow }}-${{ github.event.pull_request.number }}"
+      cancel-in-progress: false
+    permissions:
+      contents: write
+
+    steps:
+      - name: "Checkout sources"
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          lfs: false
+      - name: "Setup Java"
+        uses: actions/setup-java@v6
+        with:
+          distribution: "temurin"
+          java-version-file: ".tool-versions"
+      - name: "Use Gradle wrapper cache"
+        uses: actions/cache/restore@v6
+        timeout-minutes: 10
+        with:
+          key: "gradle-wrapper-${{ hashFiles('gradle/wrapper/gradle-wrapper.properties') }}"
+          path: |
+            ~/.gradle/wrapper
+            ~/.gradle/notifications
+          enableCrossOsArchive: true
+      - name: "Validate Gradle wrapper"
+        uses: gradle/actions/wrapper-validation@v6
+        timeout-minutes: 10
+      - name: "Regenerate verification metadata"
+        shell: bash
+        timeout-minutes: 15
+        env:
+          GITHUB_TOKEN: ""
+        run: |
+          # Regenerating verification metadata...
+          rm -f ./gradle/verification-metadata.xml || exit "$?"
+          ./gradlew --write-verification-metadata sha256 --refresh-dependencies -- dependencies
+      - name: "Commit changes"
+        uses: actions/github-script@v9
+        with:
+          script: |
+            const fs = require('fs/promises');
+            const file = 'gradle/verification-metadata.xml';
+
+            const { exitCode, stderr } = await exec.getExecOutput('git', ['diff', '--quiet', '--', './' + file], {
+              ignoreReturnCode: true,
+            });
+            if(exitCode === 0) return core.notice(`No changes to ${file}`);
+            else if(exitCode !== 1) throw new Error(`git diff failed with exit code ${exitCode}: ${stderr}`);
+
+            const { viewer } = await github.graphql('{ viewer { login databaseId } }');
+            const { owner, repo } = context.repo;
+            const { ref, sha: headOid } = context.payload.pull_request.head;
+
+            const { createCommitOnBranch } = await github.graphql(
+              `mutation($input: CreateCommitOnBranchInput!) {
+                createCommitOnBranch(input: $input) { commit { url } }
+              }`,
+              {
+                input: {
+                  branch: { repositoryNameWithOwner: `${owner}/${repo}`, branchName: ref },
+                  message: {
+                    headline: `chore(deps): update Gradle verification metadata`,
+                    body: `Signed-off-by: ${viewer.login} <${viewer.databaseId}+${viewer.login}@users.noreply.github.com>`,
+                  },
+                  fileChanges: {
+                    additions: [{ path: file, contents: await fs.readFile('./' + file, 'base64') }],
+                  },
+                  expectedHeadOid: headOid,
+                },
+              }
+            );
+            core.info(`Created commit: ${createCommitOnBranch.commit.url}`);
