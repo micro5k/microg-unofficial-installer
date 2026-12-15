@@ -248,7 +248,6 @@ jobs:
         uses: actions/github-script@v9
         timeout-minutes: 15
         with:
-          retries: 1
           script: |
             const repo = { owner: context.repo.owner, repo: context.repo.repo };
             const sha = context.payload.pull_request?.head.sha || context.sha;
