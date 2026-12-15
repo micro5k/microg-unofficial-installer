@@ -2,6 +2,7 @@ version = 1
 
 [[annotations]]
 path = [
+  ".github/workflows/actions.lock",
   ".public-keys/*.gpg",
   "docs/.python-version",
   "docs/requirements.txt",
