@@ -79,7 +79,7 @@ jobs:
                 input: {
                   branch: { repositoryNameWithOwner: `${owner}/${repo}`, branchName: ref },
                   message: {
-                    headline: `chore(deps): update Gradle verification metadata`,
+                    headline: `chore(deps): update Gradle verification metadata [skip ci]`,
                     body: `Signed-off-by: ${viewer.login} <${viewer.databaseId}+${viewer.login}@users.noreply.github.com>`,
                   },
                   fileChanges: {
