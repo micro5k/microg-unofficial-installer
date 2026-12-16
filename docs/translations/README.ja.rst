@@ -97,19 +97,19 @@ Android の深い知識は必要ありません。面倒な部分は
 良くなっています。🔍
 
 ビルドを健全に保つため、push のたびに CI パイプラインが
-動きます。code-lint ワークフローはスタイルと正確さを
+動きます。code linting ワークフローはスタイルと正確さを
 チェックし、nightly ワークフローは完全な自動ビルドを
 検証します。さらに SonarQube、Codacy、CodeFactor が
 複数の角度から継続的にコード品質を解析します。
 lint は 1 つでは決して十分ではないからです。
 
-.. image:: https://github.com/micro5k/microg-unofficial-installer/actions/workflows/code-lint.yml/badge.svg
+.. image:: https://github.com/micro5k/microg-unofficial-installer/actions/workflows/lint-code.yml/badge.svg
    :alt: コード lint: CI の状態
-   :target: https://github.com/micro5k/microg-unofficial-installer/actions/workflows/code-lint.yml
+   :target: https://github.com/micro5k/microg-unofficial-installer/actions/workflows/lint-code.yml
 
-.. image:: https://github.com/micro5k/microg-unofficial-installer/actions/workflows/auto-nightly-run.yml/badge.svg
+.. image:: https://github.com/micro5k/microg-unofficial-installer/actions/workflows/build-nightly.yml/badge.svg
    :alt: Nightly ビルド: CI の状態
-   :target: https://github.com/micro5k/microg-unofficial-installer/actions/workflows/auto-nightly-run.yml
+   :target: https://github.com/micro5k/microg-unofficial-installer/actions/workflows/build-nightly.yml
 
 .. image:: https://sonarcloud.io/api/project_badges/measure?project=micro5k_microg-unofficial-installer&metric=reliability_rating
    :alt: SonarQube: 信頼性評価

@@ -91,19 +91,19 @@ Code analysis
 Yes, the code is actually linted. No, it wasn't always pretty. Yes, it's better
 now. 🔍
 
-CI pipelines run on every push to keep the build healthy — the code-lint
+CI pipelines run on every push to keep the build healthy — the code linting
 workflow checks style and correctness, while the nightly workflow validates a
 full automated build. In addition, SonarQube, Codacy, and CodeFactor provide
 continuous code quality analysis from multiple angles, because one linter is
 never enough.
 
-.. image:: https://github.com/micro5k/microg-unofficial-installer/actions/workflows/code-lint.yml/badge.svg
+.. image:: https://github.com/micro5k/microg-unofficial-installer/actions/workflows/lint-code.yml/badge.svg
    :alt: Code lint: CI status
-   :target: https://github.com/micro5k/microg-unofficial-installer/actions/workflows/code-lint.yml
+   :target: https://github.com/micro5k/microg-unofficial-installer/actions/workflows/lint-code.yml
 
-.. image:: https://github.com/micro5k/microg-unofficial-installer/actions/workflows/auto-nightly-run.yml/badge.svg
+.. image:: https://github.com/micro5k/microg-unofficial-installer/actions/workflows/build-nightly.yml/badge.svg
    :alt: Nightly build: CI status
-   :target: https://github.com/micro5k/microg-unofficial-installer/actions/workflows/auto-nightly-run.yml
+   :target: https://github.com/micro5k/microg-unofficial-installer/actions/workflows/build-nightly.yml
 
 .. image:: https://sonarcloud.io/api/project_badges/measure?project=micro5k_microg-unofficial-installer&metric=reliability_rating
    :alt: SonarQube: reliability rating
