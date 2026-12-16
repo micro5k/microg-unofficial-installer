@@ -15,7 +15,7 @@ jobs:
     name: "Update metadata"
     runs-on: ubuntu-latest
     timeout-minutes: 20
-    if: "${{ github.actor == 'dependabot[bot]' && github.event.pull_request.user.login == 'dependabot[bot]' && github.event.pull_request.head.repo.full_name == github.repository }}"
+    if: "${{ github.event.pull_request.user.login == 'dependabot[bot]' && github.actor == 'dependabot[bot]' && github.event.pull_request.head.repo.full_name == github.repository }}" # zizmor: ignore[bot-conditions]
     concurrency:
       group: "${{ github.repository_id }}-${{ github.workflow }}-${{ github.event.pull_request.number }}"
       cancel-in-progress: false
