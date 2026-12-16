@@ -7,9 +7,9 @@ docutils==0.23.1          # via myst-parser, sphinx, sphinx-rtd-theme
 idna==3.22                # via requests
 imagesize==2.0.1          # via sphinx
 jinja2==3.1.6             # via myst-parser, sphinx
-markdown-it-py==4.3.0     # via mdit-py-plugins, myst-parser
+markdown-it-py==4.4.0     # via mdit-py-plugins, myst-parser
 markupsafe==3.0.4         # via jinja2
-mdit-py-plugins==0.7.0    # via myst-parser
+mdit-py-plugins==0.8.0    # via myst-parser
 mdurl==0.1.2              # via markdown-it-py
 myst-parser==5.2.0        # via microg-unofficial-installer-docs (docs/pyproject.toml)
 packaging==26.4           # via sphinx
