@@ -256,7 +256,7 @@ jobs:
             let run = null;
             for(let i = 1; true; i++) {
               const { data: { workflow_runs } } = await github.rest.actions.listWorkflowRuns({
-                ...repo, workflow_id: 'code-coverage.yml', head_sha: sha, branch, event: context.eventName
+                ...repo, workflow_id: 'run-code-coverage.yml', head_sha: sha, branch, event: context.eventName
               });
               run = workflow_runs?.[0]; // Newest matching run is natively at index 0
               if(run || i >= 10) break;

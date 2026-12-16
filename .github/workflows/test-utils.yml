@@ -7,12 +7,10 @@ permissions: {}
 on:
   push:
     paths:
-      - ".github/workflows/utils-tester.yml"
-      - "utils/**"
+      - "utils/*.sh"
   pull_request:
     paths:
-      - ".github/workflows/utils-tester.yml"
-      - "utils/**"
+      - "utils/*.sh"
   workflow_dispatch:
 
 jobs:

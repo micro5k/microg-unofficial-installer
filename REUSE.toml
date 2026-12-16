@@ -5,6 +5,7 @@ path = [
   ".github/workflows/actions.lock",
   ".public-keys/*.gpg",
   "docs/.python-version",
+  "docs/constraints.txt",
   "docs/requirements.txt",
   "fastlane/metadata/android/en-US/*.txt",
   "gradle/wrapper/gradle-wrapper.properties",
