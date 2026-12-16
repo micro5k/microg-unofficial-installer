@@ -2,7 +2,7 @@
 # SPDX-FileCopyrightText: NONE
 # SPDX-License-Identifier: CC0-1.0
 
-name: "Auto-nightly"
+name: "Nightly"
 permissions: {}
 on:
   push:
@@ -23,8 +23,8 @@ on:
     - cron: "0 2 */6 * *"
 
 jobs:
-  nightly:
-    name: "Nightly"
+  build:
+    name: "Build"
     runs-on: ubuntu-latest
     timeout-minutes: 30
     if: "${{ github.event_name == 'push' }}"
@@ -301,7 +301,7 @@ jobs:
               .catch(err => { throw new Error('enableWorkflow failed with error ' + err.status + ' (' + err.message + ')'); });
 
   clean-caches:
-    name: "Clean old caches"
+    name: "Clean caches"
     runs-on: ubuntu-latest
     timeout-minutes: 10
     if: "${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}"
