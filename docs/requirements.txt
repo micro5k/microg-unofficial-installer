@@ -3,7 +3,7 @@ babel==2.19.0             # via sphinx
 certifi==2026.11.20       # via requests
 charset-normalizer==3.5.3  # via requests
 colorama==0.4.6           # via sphinx
-docutils==0.22.4          # via myst-parser, sphinx, sphinx-rtd-theme
+docutils==0.23.1          # via myst-parser, sphinx, sphinx-rtd-theme
 idna==3.22                # via requests
 imagesize==2.0.1          # via sphinx
 jinja2==3.1.6             # via myst-parser, sphinx
@@ -19,7 +19,7 @@ requests==2.34.2          # via sphinx
 roman-numerals==4.1.0     # via sphinx
 snowballstemmer==3.2.1    # via sphinx
 sphinx==9.2.0             # via microg-unofficial-installer-docs (docs/pyproject.toml), myst-parser, sphinx-rtd-theme, sphinxcontrib-jquery
-sphinx-rtd-theme==3.1.0   # via microg-unofficial-installer-docs (docs/pyproject.toml)
+sphinx-rtd-theme==3.1.1rc1  # via -c docs/constraints.txt, microg-unofficial-installer-docs (docs/pyproject.toml)
 sphinxcontrib-applehelp==2.0.0  # via sphinx
 sphinxcontrib-devhelp==2.0.0  # via sphinx
 sphinxcontrib-htmlhelp==2.1.0  # via sphinx
