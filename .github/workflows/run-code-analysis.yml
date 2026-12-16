@@ -130,7 +130,7 @@ jobs:
       contents: read # Needed to checkout the repository (only required for private repositories)
       security-events: write
     env:
-      CODACY_ANALYSIS_CLI_VERSION: "7.10.1"
+      CODACY_ANALYSIS_CLI_VERSION: "7.10.7"
       DOCKER_IMAGE_PATH: "/tmp/codacy-cli-image.tar"
 
     steps:
