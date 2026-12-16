@@ -313,7 +313,7 @@ jobs:
           # Avoiding the SonarQube warning...
           mv -f -- ./build.gradle ./build-disabled.gradle
       - name: "SonarQube scan"
-        uses: SonarSource/sonarqube-scan-action@v8
+        uses: SonarSource/sonarqube-scan-action@v9
         timeout-minutes: 10
         env:
           SONAR_TOKEN: "${{ secrets.SONAR_TOKEN }}"
