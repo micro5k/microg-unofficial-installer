@@ -42,9 +42,12 @@ jobs:
             ~/.gradle/wrapper
             ~/.gradle/notifications
           enableCrossOsArchive: true
-      - name: "Validate Gradle wrapper"
-        uses: gradle/actions/wrapper-validation@v6.5.0
+      - name: "Setup Gradle and validate Gradle wrapper"
+        uses: gradle/actions/setup-gradle@v6.5.0
         timeout-minutes: 10
+        with:
+          validate-wrappers: true
+          cache-provider: "external"
       - name: "Regenerate verification metadata"
         shell: bash
         timeout-minutes: 15
@@ -53,7 +56,7 @@ jobs:
         run: |
           # Regenerating verification metadata...
           rm -f ./gradle/verification-metadata.xml || exit "$?"
-          ./gradlew --write-verification-metadata sha256 --refresh-dependencies -- dependencies
+          ./gradlew --write-verification-metadata sha256 --refresh-dependencies --dependency-verification=off -- dependencies
       - name: "Commit changes"
         uses: actions/github-script@v9.0.0
         with:
