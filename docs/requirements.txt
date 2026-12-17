@@ -3,7 +3,7 @@ babel==2.19.0             # via sphinx
 certifi==2026.11.20       # via requests
 charset-normalizer==3.5.3  # via requests
 colorama==0.4.6           # via sphinx
-docutils==0.23.1          # via myst-parser, sphinx, sphinx-rtd-theme
+docutils==0.23.2          # via myst-parser, sphinx, sphinx-rtd-theme
 idna==3.22                # via requests
 imagesize==2.0.1          # via sphinx
 jinja2==3.1.6             # via myst-parser, sphinx
