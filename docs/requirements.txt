@@ -19,7 +19,7 @@ requests==2.34.2          # via sphinx
 roman-numerals==4.1.0     # via sphinx
 snowballstemmer==3.2.1    # via sphinx
 sphinx==9.2.0             # via microg-unofficial-installer-docs (docs/pyproject.toml), myst-parser, sphinx-rtd-theme, sphinxcontrib-jquery
-sphinx-rtd-theme==3.1.1rc1  # via -c docs/constraints.txt, microg-unofficial-installer-docs (docs/pyproject.toml)
+sphinx-rtd-theme==3.1.1   # via microg-unofficial-installer-docs (docs/pyproject.toml)
 sphinxcontrib-applehelp==2.0.0  # via sphinx
 sphinxcontrib-devhelp==2.0.0  # via sphinx
 sphinxcontrib-htmlhelp==2.1.0  # via sphinx
