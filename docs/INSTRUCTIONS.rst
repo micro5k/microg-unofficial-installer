@@ -61,7 +61,7 @@ Instead if you want to try the nightly builds you can find them here:
 -  `Nightly - Full flavour
    <https://gitlab.com/micro5k/microg-unofficial-installer/-/jobs/artifacts/main/browse/output?job=build-job>`_
 -  `Nightly - OSS flavour
-   <https://github.com/micro5k/microg-unofficial-installer/releases/tag/nightly>`_
+   <https://github.com/micro5k/microg-unofficial-installer/releases?q=tag%3Anightly>`_
 
 .. note::
 
