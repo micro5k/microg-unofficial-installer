@@ -13,6 +13,14 @@ docs = [
   "myst-parser"
 ]
 
+[tool.pip-tools.compile]
+extra = ["docs"]
+upgrade = true
+strip-extras = true
+annotation-style = "line"
+no-header = true
+quiet = true
+
 [tool.docstrfmt]
 center-section-titles = false
 indent-width = 3
