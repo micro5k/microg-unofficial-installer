@@ -3,13 +3,12 @@
    SPDX-License-Identifier: CC-BY-SA-4.0
    SPDX-FileType: DOCUMENTATION
 
-###########################
+***************************
 Contributing to the project
-###########################
+***************************
 
 Love the project? We'd love your help! Whether you're fixing a bug, improving
 documentation, or suggesting a new feature, your contribution is welcome.
-
 
 How to get started
 ==================
@@ -19,13 +18,11 @@ How to get started
 #. **Follow the guides:** If you are new to open source, check out the `Open
    Source Guides <https://opensource.guide/>`_ for best practices.
 
-
 Your first Pull Request?
 ========================
 
 No worries! You can learn the ropes with this `step-by-step guide
 <https://github.com/firstcontributions/first-contributions#readme>`_.
-
 
 Linting
 =======
@@ -59,7 +56,6 @@ To run REUSE locally:
    pip install reuse
    reuse lint
 
-
 Recognition
 ===========
 
@@ -71,7 +67,6 @@ Just add a comment to your PR:
 .. code:: text
 
    @all-contributors please add @<your-username> for <contributions>
-
 
 Support the project
 ===================

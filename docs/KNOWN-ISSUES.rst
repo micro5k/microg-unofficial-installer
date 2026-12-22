@@ -3,9 +3,9 @@
    SPDX-License-Identifier: CC-BY-SA-4.0
    SPDX-FileType: DOCUMENTATION
 
-############
+************
 Known issues
-############
+************
 
 This documnt lists the currently identified bugs, limitations, and performance
 issues within the project. We are actively working on fixes; please check here
@@ -15,7 +15,6 @@ before reporting a new issue.
    :local:
    :depth: 2
    :backlinks: none
-
 
 Errors
 ======
@@ -48,7 +47,6 @@ ZIP.
    -  This option is currently only available in **nightly builds**, you can
       download the latest nightly from the `download section
       <./INSTRUCTIONS.rst#download>`_.
-
    -  **microG** can be updated to a newer version manually afterwards using
       **F-Droid**.
 

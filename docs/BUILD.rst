@@ -3,15 +3,14 @@
    SPDX-License-Identifier: CC-BY-SA-4.0
    SPDX-FileType: DOCUMENTATION
 
-#######################
+***********************
 Build the flashable zip
-#######################
+***********************
 
 .. contents:: Build methods:
    :local:
    :depth: 1
    :backlinks: none
-
 
 Prerequisites
 =============
@@ -24,7 +23,6 @@ All build methods require:
    distribution, which is also recommended locally. If you use `asdf
    <https://asdf-vm.com/>`_, run ``asdf install`` in the project root to install
    the exact version defined in ``.tool-versions``.
-
 -  **Shell** — the main build script (``build.sh``) uses Bash by default, but
    it is written to be compatible with most POSIX-compliant shells; special care
    is taken to ensure BusyBox compatibility. Bash is pre-installed on Linux and
@@ -35,14 +33,11 @@ Additional requirements depending on the build method:
 
 -  **make / pdpmake** — for the ``make`` build method: install the make tool
    on your system.
-
 -  **Gradle wrapper** — for the ``./gradlew`` build method: no separate
    installation is needed; the wrapper (``gradlew`` / ``gradlew.bat``) included
    in the repository downloads the correct Gradle version automatically.
-
 -  **VS Code** — for the VS Code build method: install `Visual Studio Code
    <https://code.visualstudio.com/>`_.
-
 
 make / pdpmake
 ==============
@@ -80,7 +75,6 @@ see the results:
    Run ``buildota`` or ``buildotaoss`` first so that the zip exists in the
    ``output/`` folder.
 
-
 Gradle wrapper
 ==============
 
@@ -116,7 +110,6 @@ see the results:
 
    Run ``buildOta`` or ``buildOtaOSS`` first so that the zip exists in the
    ``output/`` folder.
-
 
 VS Code
 =======

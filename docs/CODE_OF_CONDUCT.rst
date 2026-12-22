@@ -4,9 +4,9 @@
    SPDX-License-Identifier: CC-BY-4.0
    SPDX-FileType: DOCUMENTATION
 
-####################################
+************************************
 Contributor covenant code of conduct
-####################################
+************************************
 
 .. note::
 
@@ -16,7 +16,6 @@ Contributor covenant code of conduct
       please see `CONTRIBUTING <./CONTRIBUTING.rst>`_.
    -  For security-related vulnerabilities, please check `SECURITY
       <./SECURITY.rst>`_.
-
 
 Our pledge
 ==========
@@ -30,7 +29,6 @@ identity and orientation.
 
 We pledge to act and interact in ways that contribute to an open, welcoming,
 diverse, inclusive, and healthy community.
-
 
 Our standards
 =============
@@ -57,7 +55,6 @@ Examples of unacceptable behavior include:
 -  Other conduct which could reasonably be considered inappropriate in a
    professional setting
 
-
 Enforcement responsibilities
 ============================
 
@@ -71,7 +68,6 @@ comments, commits, code, wiki edits, issues, and other contributions that are
 not aligned to this code of conduct, and will communicate reasons for moderation
 decisions when appropriate.
 
-
 Scope
 =====
 
@@ -80,7 +76,6 @@ an individual is officially representing the community in public spaces.
 Examples of representing our community include using an official e-mail address,
 posting via an official social media account, or acting as an appointed
 representative at an online or offline event.
-
 
 Enforcement
 ===========
@@ -92,7 +87,6 @@ complaints will be reviewed and investigated promptly and fairly.
 
 All community leaders are obligated to respect the privacy and security of the
 reporter of any incident.
-
 
 Enforcement guidelines
 ======================
@@ -144,7 +138,6 @@ individual, or aggression toward or disparagement of classes of individuals.
 
 **Consequence**: A permanent ban from any sort of public interaction within the
 community.
-
 
 Attribution
 ===========
