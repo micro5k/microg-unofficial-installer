@@ -1138,33 +1138,6 @@ dl_list()
   done
 }
 
-ruby_update_all()
-{
-  is_root || {
-    ui_error_msg 'You must execute this as root'
-    return 1
-  }
-
-  ui_debug 'Installing / updating rubygems-update...'
-  if gem 1> /dev/null list -i '^rubygems-update$'; then
-    gem update rubygems-update || ui_warning 'Failed to update rubygems-update'
-  else
-    gem install rubygems-update || ui_warning 'Failed to install rubygems-update'
-  fi
-  ui_debug ''
-
-  ui_debug 'Running update_rubygems...'
-  update_rubygems 1> /dev/null || ui_warning 'Failed to execute => update_rubygems'
-  ui_debug 'Running gem update --system...'
-  gem update --system || ui_warning 'Failed to execute => gem update --system'
-  ui_debug ''
-  ui_debug 'Running gem update...'
-  gem update || ui_warning 'Failed to execute => gem update'
-  ui_debug ''
-  ui_debug 'Running gem cleanup...'
-  gem cleanup || ui_warning 'Failed to execute => gem cleanup'
-}
-
 get_32bit_programfiles()
 {
   local _dir
@@ -1266,51 +1239,6 @@ remove_duplicates_from_path_env()
   fi
 
   PATH="${_path?}"
-}
-
-sume()
-{
-  local _set_env_vars _fix_pwd
-  _set_env_vars=''
-  _fix_pwd=''
-
-  if test "${PLATFORM:?}" != 'win'; then
-    ui_warning 'sume not supported!!!'
-    return 1
-  fi
-  ! is_root || return 0
-
-  _set_env_vars="export HOME='${HOME-}'; export USER_HOME='${USER_HOME-}'; export MAIN_DIR='${MAIN_DIR:?}';"
-
-  if test "${IS_BUSYBOX:?}" = 'true'; then
-    su -c "${_set_env_vars} . '${MAIN_DIR:?}/cmdline.sh' \"\${@}\"" -- root "${0-}" "${@}"
-  elif test -n "${BB_CMD?}" && test -n "${SHELL_EXE?}"; then
-    _fix_pwd="cd '${PWD:?}';"
-    "${BB_CMD:?}" su -s "${SHELL_EXE:?}" -c "${_set_env_vars} ${_fix_pwd} . '${MAIN_DIR:?}/cmdline.sh' \"\${@}\"" -- root "${0-}" "${@}"
-  else
-    ui_warning 'sume failed!!!'
-    return 125
-  fi
-}
-
-dropme()
-{
-  if test "${PLATFORM:?}" != 'win'; then
-    ui_warning 'dropme not supported!!!'
-    return 1
-  fi
-  is_root || return 0
-
-  if test "${IS_BUSYBOX:?}" = 'true'; then
-    # shellcheck disable=SC2016 # Ignore: Expressions don't expand in single quotes
-    drop -c ". '${MAIN_DIR:?}/cmdline.sh' \"\${@}\"" -- "${0-}" "${@}"
-  elif test -n "${BB_CMD?}" && test -n "${SHELL_EXE?}"; then
-    # shellcheck disable=SC2016 # Ignore: Expressions don't expand in single quotes
-    "${BB_CMD:?}" drop -s "${SHELL_EXE:?}" -c ". '${MAIN_DIR:?}/cmdline.sh' \"\${@}\"" -- "${0-}" "${@}"
-  else
-    ui_warning 'dropme failed!!!'
-    return 125
-  fi
 }
 
 create_bb_alias_if_not_applet()
@@ -1535,69 +1463,6 @@ is_root()
   return 0                                         # Return true
 }
 
-shellhelp()
-{
-  if test "$#" -gt 0; then
-    PATH="%builtin${PATHSEP:?}${PATH:-%empty}" help "${@}"
-  else
-    # shellcheck disable=SC2016 # It is intended: Expressions don't expand in single quotes
-    PATH="%builtin${PATHSEP:?}${PATH:-%empty}" help | sed -e "$(printf '%b' 's|Type \0140help|Type \0140shellhelp|g')"
-  fi
-}
-
-# Print tracked files that have no custom .gitattributes rules
-git_no_attrs()
-{
-  local _miss="" _prev="" _file="" _attr="" _val=""
-
-  git ls-files -z -- "$@" | git check-attr --stdin -z --all | {
-    # shellcheck disable=SC3045 # Support for "read -d" was added in POSIX.1-2024
-    while IFS='' read -r -d '' _file && IFS='' read -r -d '' _attr && IFS='' read -r -d '' _val; do
-      if test "${_file}" = "${_prev}"; then
-        _miss=""
-      else
-        test -z "${_miss}" || printf '%s\n' "${_prev}"
-        _prev="${_file}"
-        _miss=""
-        test "text:auto" != "${_attr}:${_val}" || _miss=1
-      fi
-    done
-
-    test -z "${_miss}" || printf '%s\n' "${_prev}"
-  }
-}
-
-update_lockfiles()
-{
-  if command 1> /dev/null 2>&1 -v 'pip-compile'; then
-    printf '%s\n' 'Updating lockfile for Python dependencies in documentation...'
-    pip-compile --config ./docs/pyproject.toml --constraint ./docs/constraints.txt -- ./docs/pyproject.toml || ui_warning "Failed to update lockfile for Python dependencies in documentation (exit code: $?)"
-  else
-    ui_warning 'pip-compile is missing'
-  fi
-  printf '\n'
-
-  if command 1> /dev/null 2>&1 -v 'bundle'; then
-    printf '%s\n' 'Updating lockfile for Ruby dependencies...'
-    bundle update --ruby --bundler || ui_warning "Failed to update Ruby and Bundler versions in the lockfile (exit code: $?)"
-    bundle lock --update --add-checksums || ui_warning "Failed to update lockfile for Ruby dependencies (exit code: $?)"
-  else
-    ui_warning 'bundle is missing'
-  fi
-  printf '\n'
-
-  printf '%s\n' 'Done.'
-  return 0
-}
-
-regenerate_all_permission_xmls()
-{
-  set -- "${MAIN_DIR:?}/zip-content" || return 1
-  test ! -d "${MAIN_DIR}/cache/build" || set -- "$@" "${MAIN_DIR}/cache/build" || return 1
-  find "$@" -type f -name '*.apk' | LC_ALL=C sort | "${MAIN_DIR}/tools/generate-perm-xml.sh" --use-placeholders -
-  return "$?"
-}
-
 init_cmdline()
 {
   unset PROMPT_COMMAND PS1 A5K_SAVED_TITLE
@@ -1763,6 +1628,159 @@ init_cmdline()
   fi
 }
 
+# @section MISC UTILS ----
+#region
+sume()
+{
+  # Interactive CLI privilege escalation helper
+
+  local _set_env_vars _fix_pwd
+  _set_env_vars=''
+  _fix_pwd=''
+
+  if test "${PLATFORM:?}" != 'win'; then
+    ui_warning 'sume not supported!!!'
+    return 1
+  fi
+  ! is_root || return 0
+
+  _set_env_vars="export HOME='${HOME-}'; export USER_HOME='${USER_HOME-}'; export MAIN_DIR='${MAIN_DIR:?}';"
+
+  if test "${IS_BUSYBOX:?}" = 'true'; then
+    su -c "${_set_env_vars} . '${MAIN_DIR:?}/cmdline.sh' \"\${@}\"" -- root "${0-}" "${@}"
+  elif test -n "${BB_CMD?}" && test -n "${SHELL_EXE?}"; then
+    _fix_pwd="cd '${PWD:?}';"
+    "${BB_CMD:?}" su -s "${SHELL_EXE:?}" -c "${_set_env_vars} ${_fix_pwd} . '${MAIN_DIR:?}/cmdline.sh' \"\${@}\"" -- root "${0-}" "${@}"
+  else
+    ui_warning 'sume failed!!!'
+    return 125
+  fi
+}
+
+dropme()
+{
+  # Interactive CLI privilege drop helper
+
+  if test "${PLATFORM:?}" != 'win'; then
+    ui_warning 'dropme not supported!!!'
+    return 1
+  fi
+  is_root || return 0
+
+  if test "${IS_BUSYBOX:?}" = 'true'; then
+    # shellcheck disable=SC2016 # Ignore: Expressions don't expand in single quotes
+    drop -c ". '${MAIN_DIR:?}/cmdline.sh' \"\${@}\"" -- "${0-}" "${@}"
+  elif test -n "${BB_CMD?}" && test -n "${SHELL_EXE?}"; then
+    # shellcheck disable=SC2016 # Ignore: Expressions don't expand in single quotes
+    "${BB_CMD:?}" drop -s "${SHELL_EXE:?}" -c ". '${MAIN_DIR:?}/cmdline.sh' \"\${@}\"" -- "${0-}" "${@}"
+  else
+    ui_warning 'dropme failed!!!'
+    return 125
+  fi
+}
+
+shellhelp()
+{
+  # Interactive CLI built-in help wrapper
+
+  if test "$#" -gt 0; then
+    PATH="%builtin${PATHSEP:?}${PATH:-%empty}" help "${@}"
+  else
+    # shellcheck disable=SC2016 # It is intended: Expressions don't expand in single quotes
+    PATH="%builtin${PATHSEP:?}${PATH:-%empty}" help | sed -e "$(printf '%b' 's|Type \0140help|Type \0140shellhelp|g')"
+  fi
+}
+
+git_no_attrs()
+{
+  # Repository maintenance utility: prints tracked files without custom .gitattributes rules
+
+  local _miss="" _prev="" _file="" _attr="" _val=""
+
+  git ls-files -z -- "$@" | git check-attr --stdin -z --all | {
+    # shellcheck disable=SC3045 # Support for "read -d" was added in POSIX.1-2024
+    while IFS='' read -r -d '' _file && IFS='' read -r -d '' _attr && IFS='' read -r -d '' _val; do
+      if test "${_file}" = "${_prev}"; then
+        _miss=""
+      else
+        test -z "${_miss}" || printf '%s\n' "${_prev}"
+        _prev="${_file}"
+        _miss=""
+        test "text:auto" != "${_attr}:${_val}" || _miss=1
+      fi
+    done
+
+    test -z "${_miss}" || printf '%s\n' "${_prev}"
+  }
+}
+
+ruby_update_all()
+{
+  # System maintenance utility: updates RubyGems, installed gems, and cleans up old gem versions (requires root)
+
+  is_root || {
+    ui_error_msg 'You must execute this as root'
+    return 1
+  }
+
+  ui_debug 'Installing / updating rubygems-update...'
+  if gem 1> /dev/null list -i '^rubygems-update$'; then
+    gem update rubygems-update || ui_warning 'Failed to update rubygems-update'
+  else
+    gem install rubygems-update || ui_warning 'Failed to install rubygems-update'
+  fi
+  ui_debug ''
+
+  ui_debug 'Running update_rubygems...'
+  update_rubygems 1> /dev/null || ui_warning 'Failed to execute => update_rubygems'
+  ui_debug 'Running gem update --system...'
+  gem update --system || ui_warning 'Failed to execute => gem update --system'
+  ui_debug ''
+  ui_debug 'Running gem update...'
+  gem update || ui_warning 'Failed to execute => gem update'
+  ui_debug ''
+  ui_debug 'Running gem cleanup...'
+  gem cleanup || ui_warning 'Failed to execute => gem cleanup'
+}
+
+update_lockfiles()
+{
+  # Repository maintenance utility: updates lockfiles for Python documentation and Ruby dependencies
+
+  if command 1> /dev/null 2>&1 -v 'pip-compile'; then
+    printf '%s\n' 'Updating lockfile for Python dependencies in documentation...'
+    pip-compile --config ./docs/pyproject.toml --constraint ./docs/constraints.txt -- ./docs/pyproject.toml || ui_warning "Failed to update lockfile for Python dependencies in documentation (exit code: $?)"
+  else
+    ui_warning 'pip-compile is missing'
+  fi
+  printf '\n'
+
+  if command 1> /dev/null 2>&1 -v 'bundle'; then
+    printf '%s\n' 'Updating lockfile for Ruby dependencies...'
+    bundle update --ruby --bundler || ui_warning "Failed to update Ruby and Bundler versions in the lockfile (exit code: $?)"
+    bundle lock --update --add-checksums || ui_warning "Failed to update lockfile for Ruby dependencies (exit code: $?)"
+  else
+    ui_warning 'bundle is missing'
+  fi
+  printf '\n'
+
+  printf '%s\n' 'Done.'
+  return 0
+}
+
+regenerate_all_permission_xmls()
+{
+  # Repository maintenance utility: regenerates permission XML files for all APKs in zip-content and cache/build
+
+  set -- "${MAIN_DIR:?}/zip-content" || return 1
+  test ! -d "${MAIN_DIR}/cache/build" || set -- "$@" "${MAIN_DIR}/cache/build" || return 1
+  find "$@" -type f -name '*.apk' | LC_ALL=C sort | "${MAIN_DIR}/tools/generate-perm-xml.sh" --use-placeholders -
+  return "$?"
+}
+#endregion
+
+# @section INITIALIZATION & EXECUTION ENTRY POINT ----
+#region
 if test "${DO_INIT_CMDLINE:-0}" != '0'; then
   set -u 2> /dev/null || :
   # shellcheck disable=SC3040 # IGNORE: In POSIX sh, set option pipefail is undefined
@@ -1792,8 +1810,8 @@ if test "${DO_INIT_CMDLINE:-0}" != '0'; then
   unset DO_INIT_CMDLINE
   if test "$#" -gt 0; then init_cmdline "${@}"; else init_cmdline; fi
 fi
-
 export PATH
+#endregion
 
 if test -n "${ANDROID_HOME-}" && test -e "${ANDROID_HOME:?}/emulator/emulator.exe"; then
   # shellcheck disable=SC2139
