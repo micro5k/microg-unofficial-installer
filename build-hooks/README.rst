@@ -23,6 +23,13 @@ script, so they have access to all variables (like ``${TEMP_DIR:?}``,
 Available hooks
 ===============
 
+#. **pre_parse_args** Triggered after core libraries are loaded, but before
+   command-line parameters are parsed and validated. *Use case:* Parse custom
+   CLI parameters or set default environment variables before validation
+   begins. Set ``HOOK_IGNORE_ARGS`` to a pipe-separated list of exact parameter
+   strings (e.g., ``--custom-flag|--custom-opt=value``) so the main script
+   ignores them.
+
 #. **post_parse_args** Triggered immediately after command-line parameters are
    parsed and validated. *Use case:* Modify environment flags or override logic
    based on the selected ``${BUILD_TYPE:?}`` before any initialization begins.

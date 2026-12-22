@@ -72,14 +72,29 @@ export LFS_CACHE_DIR="${MAIN_DIR:?}/cache/lfs"
   if test "${A5K_FUNCTIONS_INCLUDED:-false}" = 'false'; then . "${MAIN_DIR:?}/lib/${USING_LIB:?}"; fi
 }
 
+HOOK_IGNORE_ARGS=''
+
+# [HOOK] pre_parse_args: Triggered before command-line parameter evaluation
+run_hook 'pre_parse_args' "${@}"
+
 if test -n "${OPENSOURCE_ONLY-}"; then
   ui_error 'You must set BUILD_TYPE instead of OPENSOURCE_ONLY' "${LINENO-}" "${FUNCNAME-}"
 fi
 
-# Parse parameters
+# Parse arguments
 default_build_type='true'
 no_pause=0
 while test "$#" -gt 0; do
+  # Skip arguments handled by pre_parse_args hook
+  case "|${HOOK_IGNORE_ARGS}|" in
+    '||') ;;
+    *"|${1}|"*)
+      shift
+      continue
+      ;;
+    *) ;;
+  esac
+
   case "${1?}" in
     --no-default-build-type)
       default_build_type='false'
