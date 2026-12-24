@@ -13,7 +13,7 @@ mdit-py-plugins==0.8.0    # via myst-parser
 mdurl==0.1.2              # via markdown-it-py
 myst-parser==5.2.1        # via microg-unofficial-installer-docs (docs/pyproject.toml)
 packaging==26.4           # via sphinx
-pygments==2.21.0          # via sphinx
+pygments==2.21.1          # via sphinx
 pyyaml==6.0.5             # via myst-parser
 requests==2.34.2          # via sphinx
 roman-numerals==4.1.0     # via sphinx

@@ -3,8 +3,8 @@ GEM
   specs:
     bashcov (4.0.3)
       simplecov (~> 1.1)
-    rexml (3.5.1)
-    simplecov (1.3.2)
+    rexml (3.5.2)
+    simplecov (1.3.3)
     simplecov-cobertura (4.0.0)
       rexml
       simplecov (~> 1.0)
@@ -23,13 +23,13 @@ DEPENDENCIES
 
 CHECKSUMS
   bashcov (4.0.3) sha256=beea63c03617a4ca800e39bd81ca029ec1eb178e9da6d4920bd5130dff5c49b9
-  bundler (4.1.2) sha256=00d5414102213caaae7b4ab058d4b921a27351ac3b87acdb261817f6dccbb667
-  rexml (3.5.1) sha256=4403168ff667e7506ed1f325a5ac4da95ba674fd340c578635337ef84571c4fc
-  simplecov (1.3.2) sha256=2a22ec1759f1b8db60881a2e038758956fc69ef93ed669be0bde0678de6d0e85
+  bundler (4.1.4) sha256=06422046a19bb67b046795d744a662f01d03a7c5e8ef44afbc3431f31c8dee2f
+  rexml (3.5.2) sha256=29fd9a1f0562a45eb9c4244d814731bac8371e587d22bf4a10ba472222640d0a
+  simplecov (1.3.3) sha256=a24750402d426b580bcc84f65058b2e290bbc230b90122dbadc685af81a3a427
   simplecov-cobertura (4.0.0) sha256=e4fb3159b1ecea545b44f5452a8611305323e78ad23eae8aed35924d072e01ea
 
 RUBY VERSION
   ruby 3.4.5
 
 BUNDLED WITH
-  4.1.2
+  4.1.4
