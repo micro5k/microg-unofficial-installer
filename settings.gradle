@@ -2,7 +2,6 @@
 // SPDX-License-Identifier: CC0-1.0
 
 pluginManagement {
-    apply from: 'dependencies.gradle'
     plugins { id 'com.gradle.develocity' version "${develocityPluginVersion}" }
 }
 

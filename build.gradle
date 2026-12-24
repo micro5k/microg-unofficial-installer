@@ -2,15 +2,11 @@
 // SPDX-FileCopyrightText: 2016 ale5000
 // SPDX-License-Identifier: GPL-3.0-or-later WITH LicenseRef-Archive-packaging-exception
 
-buildscript {
-    apply from: 'dependencies.gradle'
-}
-
 plugins {
     id 'base'
     id 'maven-publish'
-    //id 'com.github.hierynomus.license-report' version '0.15.0'
-    //id 'com.github.spotbugs' version '4.7.6'
+    //alias(libs.plugins.license.report)
+    //alias(libs.plugins.spotbugs)
 }
 
 configure(project) {
@@ -356,8 +352,11 @@ tasks.register('test') {
 }
 
 tasks.named('wrapper') {
-    gradleVersion = "${-> targetGradleVersion}"
-    distributionSha256Sum = "${-> targetGradleSha256Sum}"
+    final String targetGradleVersion = libs.versions.gradle.version.get()
+    final String targetGradleSha256Sum = libs.versions.gradle.sha256.get()
+
+    gradleVersion = targetGradleVersion
+    distributionSha256Sum = targetGradleSha256Sum
 
     doFirst {
         logger.lifecycle 'Gradle wrapper update status:'
