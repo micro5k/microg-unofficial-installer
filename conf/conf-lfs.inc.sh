@@ -5,6 +5,9 @@
 conf_lfs_get_mirror_by_sha256()
 {
   case "${1?}" in
+    '9538d04e2a9dec0d4bc6bf1fdc6f10fa1d538633b5c2bef828f4225ab3fe2390')
+      printf '%s\n' 'github.com/microg/GmsCore/releases/download/v0.3.19.252432/com.google.android.gms-252432038.apk'
+      ;;
     '1094fa60ace2367ac52bd08d1bd4f33fa8144ba930e355121b28234b8ebbf382')
       printf '%s\n' 'github.com/microg/GmsCore/releases/download/v0.3.18.252432/com.google.android.gms-252432036.apk'
       ;;

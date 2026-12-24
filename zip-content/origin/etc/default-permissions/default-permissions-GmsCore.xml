@@ -31,6 +31,8 @@
         <permission name="android.permission.WRITE_EXTERNAL_STORAGE" fixed="false" whitelisted="true" />
         <!-- Notifications -->
         <!-- %POST_NOTIFICATIONS% --> <!-- MinApi: 33 -->
+        <!-- Other -->
+        <!-- %ACTIVITY_RECOGNITION% --> <!-- MinApi: 29 -->
         <!-- Signature spoofing -->
         <!-- %FAKE_PACKAGE_SIGNATURE% -->
     </exception>
