@@ -9,7 +9,7 @@ on:
     types: [opened, synchronize, reopened]
     paths:
       - "gradle/libs.versions.toml"
-      - "gradle.properties"
+      - "settings.gradle"
 
 jobs:
   update-metadata:
