@@ -352,6 +352,7 @@ tasks.register('test') {
 }
 
 tasks.named('wrapper') {
+    final String currentGradleVersion = gradle.gradleVersion
     final String targetGradleVersion = libs.versions.gradle.version.get()
     final String targetGradleSha256Sum = libs.versions.gradle.sha256.get()
 
@@ -359,8 +360,8 @@ tasks.named('wrapper') {
     distributionSha256Sum = targetGradleSha256Sum
 
     doFirst {
-        logger.lifecycle 'Gradle wrapper update status:'
-        logger.lifecycle "- Current version: ${-> gradle.gradleVersion}"
+        logger.lifecycle 'Gradle update status:'
+        logger.lifecycle "- Current version: ${-> currentGradleVersion}"
         logger.lifecycle "- Target version:  ${-> targetGradleVersion}"
     }
 }
