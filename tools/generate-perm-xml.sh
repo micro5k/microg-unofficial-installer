@@ -22,7 +22,7 @@
 #region
 readonly SCRIPT_NAME='Android ROM permissions XML generator'
 readonly SCRIPT_SHORTNAME='PermXmlGen'
-readonly SCRIPT_VERSION='0.4.5'
+readonly SCRIPT_VERSION='0.4.6'
 readonly SCRIPT_AUTHOR='ale5000'
 readonly SCRIPT_YEAR='2025'
 
@@ -330,7 +330,6 @@ map_permission_group_to_label()
   # - https://android.googlesource.com/platform/frameworks/base/+/refs/heads/main/core/res/res/values/strings.xml
 
   case "${1?}" in
-    '' | 'android.permission-group.UNDEFINED') printf '%s\n' 'Undefined' ;;
     'android.permission-group.CALENDAR') printf '%s\n' 'Calendar' ;;
     'android.permission-group.CALL_LOG') printf '%s\n' 'Call logs' ;;
     'android.permission-group.CAMERA') printf '%s\n' 'Camera' ;;
@@ -343,6 +342,7 @@ map_permission_group_to_label()
     'android.permission-group.SENSORS') printf '%s\n' 'Body sensors' ;;
     'android.permission-group.SMS') printf '%s\n' 'SMS' ;;
     'android.permission-group.STORAGE') printf '%s\n' 'Storage / Files' ;;
+    '' | 'android.permission-group.UNDEFINED') printf '%s\n' 'z)Other' ;;
 
     *) printf '%s\n' "${1}" ;;
   esac
