@@ -3,8 +3,8 @@
 
 [versions]
 # Gradle (https://gradle.org/release-checksums/)
-gradle-version = "8.11.1"
-gradle-sha256 = "f397b287023acdba1e9f6fc5ea72d22dd63669d59ed4a289a29b1a76eee151c6"
+gradle-version = "8.13"
+gradle-sha256 = "20f1b1176237254a6fc204d8434196fa11a4cfb387567519c61556e8710aed78"
 
 # Dependencies / plugins
 license-report = "0.15.0"
