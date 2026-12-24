@@ -7,7 +7,7 @@ updates:
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
-      interval: "daily"
+      interval: "weekly"
     groups:
       github-actions:
         update-types:
@@ -21,9 +21,14 @@ updates:
   - package-ecosystem: "gradle"
     directory: "/"
     schedule:
-      interval: "daily"
+      interval: "weekly"
     ignore:
       - dependency-name: "gradle-wrapper"
+    groups:
+      gradle:
+        update-types:
+          - "minor"
+          - "patch"
     open-pull-requests-limit: 1
     commit-message:
       prefix: "build"
@@ -46,6 +51,11 @@ updates:
     directory: "/"
     schedule:
       interval: "daily"
+    groups:
+      bundler:
+        update-types:
+          - "minor"
+          - "patch"
     open-pull-requests-limit: 1
     commit-message:
       prefix: "build"
