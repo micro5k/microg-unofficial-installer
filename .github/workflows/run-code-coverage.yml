@@ -113,11 +113,12 @@ jobs:
         env:
           CODACY_PROJECT_TOKEN: "${{ secrets.CODACY_PROJECT_TOKEN }}"
         if: "${{ env.CODACY_PROJECT_TOKEN != '' && github.event_name == 'push' && github.ref == 'refs/heads/main' }}"
-        uses: codacy/codacy-coverage-reporter-action@v1
+        uses: codacy/codacy-coverage-reporter-action@6904bd01e29ada115135b5eca20125758ccae53b # v1.3.0
         timeout-minutes: 10
         with:
           project-token: "${{ secrets.CODACY_PROJECT_TOKEN }}"
           coverage-reports: "./coverage/coverage.xml"
+          coverage-reporter-version: "14.1.4"
       - name: "Store JSON coverage report"
         uses: actions/upload-artifact@v7
         with:
