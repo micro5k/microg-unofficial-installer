@@ -11,6 +11,7 @@ GEM
 
 PLATFORMS
   aarch64-linux
+  aarch64-mingw-ucrt
   arm64-darwin
   ruby
   x64-mingw-ucrt
