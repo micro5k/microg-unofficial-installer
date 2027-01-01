@@ -5,7 +5,7 @@ charset-normalizer==3.5.3  # via requests
 colorama==0.4.6           # via sphinx
 docutils==0.23.2          # via myst-parser, sphinx, sphinx-rtd-theme
 idna==3.22                # via requests
-imagesize==2.0.2          # via sphinx
+imagesize==2.0.3          # via sphinx
 jinja2==3.1.6             # via myst-parser, sphinx
 markdown-it-py==4.4.0     # via mdit-py-plugins, myst-parser
 markupsafe==3.0.4         # via jinja2
