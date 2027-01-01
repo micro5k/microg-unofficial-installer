@@ -8,7 +8,7 @@
 
 readonly SCRIPT_NAME='MinUtil'
 readonly SCRIPT_SHORTNAME="${SCRIPT_NAME?}"
-readonly SCRIPT_VERSION='1.5.7'
+readonly SCRIPT_VERSION='1.5.8'
 readonly SCRIPT_AUTHOR='ale5000'
 
 ### CONFIGURATION ###
@@ -312,6 +312,7 @@ android.permission.ACCESS_FINE_LOCATION
 android.permission.ACCESS_BACKGROUND_LOCATION
 android.permission.ACCESS_NETWORK_STATE
 android.permission.ACCESS_WIFI_STATE
+android.permission.ACTIVITY_RECOGNITION
 android.permission.AUTHENTICATE_ACCOUNTS
 android.permission.BLUETOOTH
 android.permission.BLUETOOTH_ADMIN
@@ -365,6 +366,7 @@ com.google.android.gms.auth.api.phone.permission.SEND
 com.google.android.gms.auth.permission.GOOGLE_ACCOUNT_CHANGE
 com.google.android.gms.locationsharingreporter.periodic.STATUS_UPDATE
 com.google.android.gms.nearby.exposurenotification.EXPOSURE_CALLBACK
+com.google.android.gms.permission.ACTIVITY_RECOGNITION
 com.google.android.gms.permission.AD_ID
 com.google.android.gtalkservice.permission.GTALK_SERVICE
 org.microg.gms.STATUS_BROADCAST
